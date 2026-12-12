@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cookie Consent Gate
  * Description: Cookie banner that blocks Google Analytics, Microsoft Clarity, Facebook, X, Donorbox, YouTube and Vimeo until the visitor accepts, with a consent log.
- * Version: 2.2.0
+ * Version: 2.2.1
  * License: GPL-2.0-or-later
  */
 
@@ -10,17 +10,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CCG_VERSION', '2.2.0' );
-// Updates come from the zip attached to the latest GitHub release.
+define( 'CCG_VERSION', '2.2.1' );
+// Updates are read from a small file on the latest GitHub release. This avoids the
+// GitHub API, whose anonymous limit is shared by every site on the same server IP.
 require __DIR__ . '/plugin-update-checker/plugin-update-checker.php';
-$ccg_updates = \YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-	'https://github.com/JonM365/cookie-consent-gate/',
+\YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+	'https://github.com/JonM365/cookie-consent-gate/releases/latest/download/update.json',
 	__FILE__,
 	'cookie-consent-gate'
-);
-$ccg_updates->getVcsApi()->enableReleaseAssets(
-	'/cookie-consent-gate\.zip$/',
-	\YahnisElsts\PluginUpdateChecker\v5p7\Vcs\Api::REQUIRE_RELEASE_ASSETS
 );
 
 require __DIR__ . '/includes-blocker.php';

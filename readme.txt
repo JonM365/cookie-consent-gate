@@ -1,4 +1,4 @@
-Cookie Consent Gate 2.2.0
+Cookie Consent Gate 2.2.1
 
 Install: Plugins > Add New > Upload Plugin, then set Settings > Cookie Consent Gate.
 Consent log: Tools > Cookie consent log (entries kept 24 months).
