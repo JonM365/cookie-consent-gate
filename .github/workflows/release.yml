@@ -1,0 +1,26 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the tag matches the plugin version
+        run: grep -qx " \* Version: ${GITHUB_REF_NAME#v}" cookie-consent-gate.php
+      - name: Check PHP and JavaScript syntax
+        run: |
+          find . -name '*.php' -print0 | xargs -0 -n1 php -l
+          node --check assets/gate.js
+      - name: Build the plugin zip
+        run: |
+          mkdir -p build/cookie-consent-gate
+          cp -r *.php readme.txt assets plugin-update-checker build/cookie-consent-gate/
+          cd build && zip -qr ../cookie-consent-gate.zip cookie-consent-gate
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" cookie-consent-gate.zip --generate-notes
