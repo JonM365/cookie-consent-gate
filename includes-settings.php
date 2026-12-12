@@ -28,12 +28,19 @@ final class CCG_Settings {
 	}
 
 	public static function init() {
+		add_action( 'admin_head', array( __CLASS__, 'icon' ) );
 		add_action( 'admin_init', function () {
 			register_setting( 'ccg', 'ccg_settings', array( 'sanitize_callback' => array( __CLASS__, 'clean' ) ) );
 		} );
 		add_action( 'admin_menu', function () {
-			add_options_page( 'Cookie Consent Gate', 'Cookie Consent Gate', 'manage_options', 'ccg', array( __CLASS__, 'page' ) );
+			add_menu_page( 'Cookie Consent Gate', 'Cookie Consent', 'manage_options', 'ccg', array( __CLASS__, 'page' ), 'none', 81 );
+			add_submenu_page( 'ccg', 'Cookie Consent Gate', 'Settings', 'manage_options', 'ccg', array( __CLASS__, 'page' ) );
 		} );
+	}
+
+	/** Cookie emoji as the menu icon. */
+	public static function icon() {
+		echo '<style>#adminmenu #toplevel_page_ccg .wp-menu-image::before{content:"\\1F36A";font-family:-apple-system,"Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:17px;opacity:1}</style>';
 	}
 
 	public static function page() {
@@ -46,7 +53,9 @@ final class CCG_Settings {
 			'colour'         => 'Colour (#RRGGBB)',
 			'float_button'   => 'Show a floating "Cookie settings" button',
 		);
-		echo '<div class="wrap"><h1>Cookie Consent Gate</h1><form method="post" action="options.php">';
+		echo '<div class="wrap"><h1>Cookie Consent Gate</h1>';
+		settings_errors();
+		echo '<form method="post" action="options.php">';
 		settings_fields( 'ccg' );
 		echo '<table class="form-table">';
 		foreach ( $labels as $k => $label ) {

@@ -2,7 +2,12 @@
 /**
  * Plugin Name: Cookie Consent Gate
  * Description: Cookie banner that blocks Google Analytics, Microsoft Clarity, Facebook, X, Donorbox, YouTube and Vimeo until the visitor accepts, with a consent log.
- * Version: 2.2.2
+ * Version: 2.3.0
+ * Author: Jon Nish
+ * Author URI: https://github.com/JonM365
+ * Requires at least: 6.0
+ * Requires PHP: 7.4
+ * Tested up to: 7.2
  * License: GPL-2.0-or-later
  */
 
@@ -10,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CCG_VERSION', '2.2.2' );
+define( 'CCG_VERSION', '2.3.0' );
 // Updates are read from a small file on the latest GitHub release. This avoids the
 // GitHub API, whose anonymous limit is shared by every site on the same server IP.
 require __DIR__ . '/plugin-update-checker/plugin-update-checker.php';
@@ -28,6 +33,20 @@ register_activation_hook( __FILE__, array( 'CCG_Log', 'activate' ) );
 register_deactivation_hook( __FILE__, array( 'CCG_Log', 'deactivate' ) );
 CCG_Log::init();
 CCG_Settings::init();
+
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
+	array_unshift( $links, '<a href="' . esc_url( admin_url( 'admin.php?page=ccg' ) ) . '">Settings</a>' );
+	return $links;
+} );
+
+// Show the compatibility figures from the header on the Plugins screen.
+add_filter( 'plugin_row_meta', function ( $meta, $file ) {
+	if ( plugin_basename( __FILE__ ) === $file ) {
+		$h      = get_file_data( __FILE__, array( 'wp' => 'Requires at least', 'tested' => 'Tested up to', 'php' => 'Requires PHP' ) );
+		$meta[] = esc_html( sprintf( 'WordPress %s to %s, PHP %s or later', $h['wp'], $h['tested'], $h['php'] ) );
+	}
+	return $meta;
+}, 10, 2 );
 
 /** True on normal front-end pages only (not admin, feeds or the Divi visual builder). */
 function ccg_is_front() {

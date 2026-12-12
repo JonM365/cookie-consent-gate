@@ -1,7 +1,8 @@
-Cookie Consent Gate 2.2.2
+Cookie Consent Gate 2.3.0
+By Jon Nish. WordPress 6.0 to 7.2, PHP 7.4 or later.
 
-Install: Plugins > Add New > Upload Plugin, then set Settings > Cookie Consent Gate.
-Consent log: Tools > Cookie consent log (entries kept 24 months).
+Install: Plugins > Add New > Upload Plugin, then set Cookie Consent > Settings.
+Consent log: Cookie Consent > Consent log (entries kept 24 months).
 Settings link: any link to #cookie-settings, or the shortcode [ccg_settings].
 
 Moving a site from the earlier Putney code (test on a staging copy first):

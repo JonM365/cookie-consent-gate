@@ -10,7 +10,7 @@ final class CCG_Log {
 		register_deactivation_hook( __FILE__, array( __CLASS__, 'deactivate' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
 		add_action( 'ccg_purge', array( __CLASS__, 'purge' ) );
-		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
+		add_action( 'admin_menu', array( __CLASS__, 'menu' ), 20 );
 		add_action( 'admin_post_ccg_csv', array( __CLASS__, 'csv' ) );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_upgrade' ) );
 	}
@@ -128,7 +128,7 @@ final class CCG_Log {
 	}
 
 	public static function menu() {
-		add_management_page( 'Cookie consent log', 'Cookie consent log', 'manage_options', 'ccg-log', array( __CLASS__, 'page' ) );
+		add_submenu_page( 'ccg', 'Cookie consent log', 'Consent log', 'manage_options', 'ccg-log', array( __CLASS__, 'page' ) );
 	}
 
 	public static function page() {
