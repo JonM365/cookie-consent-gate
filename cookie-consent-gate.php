@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Cookie Consent Gate
  * Description: Cookie banner that blocks Google Analytics, Microsoft Clarity, Facebook, X, Donorbox, YouTube and Vimeo until the visitor accepts, with a consent log.
- * Version: 2.2.1
+ * Version: 2.2.2
  * License: GPL-2.0-or-later
  */
 
@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CCG_VERSION', '2.2.1' );
+define( 'CCG_VERSION', '2.2.2' );
 // Updates are read from a small file on the latest GitHub release. This avoids the
 // GitHub API, whose anonymous limit is shared by every site on the same server IP.
 require __DIR__ . '/plugin-update-checker/plugin-update-checker.php';

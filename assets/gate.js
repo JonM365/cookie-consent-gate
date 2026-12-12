@@ -145,9 +145,18 @@
     el('button', { type: 'button', textContent: 'Reject' }, b).onclick = function () { choose('no'); };
     el('button', { type: 'button', textContent: 'Accept' }, b).onclick = function () { choose('yes'); };
   }
+  // Corner control. The X shrinks it to a small icon rather than removing it, so visitors
+  // can still change their choice. The preference is remembered.
   function floating() {
     if (!C.button || document.getElementById('ccg-open')) return;
-    el('button', { id: 'ccg-open', type: 'button', textContent: 'Cookie settings', onclick: show }, document.body);
+    var min = gc('ccg_min') === '1';
+    var d = el('div', { id: 'ccg-open', className: min ? 'ccg-min' : '' }, document.body);
+    var open = el('button', { type: 'button', className: 'ccg-open-main', textContent: min ? '\uD83C\uDF6A' : 'Cookie settings', title: 'Cookie settings', onclick: show }, d);
+    open.setAttribute('aria-label', 'Cookie settings');
+    if (min) return;
+    var x = el('button', { type: 'button', className: 'ccg-open-x', textContent: '\u00D7', title: 'Minimise' }, d);
+    x.setAttribute('aria-label', 'Minimise cookie settings button');
+    x.onclick = function () { sc('ccg_min', '1'); d.remove(); floating(); };
   }
 
   window.ccgSettings = window.prcCookieSettings = show;
