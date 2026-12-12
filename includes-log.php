@@ -28,7 +28,7 @@ final class CCG_Log {
 		}
 	}
 
-	/** One-off copy of entries from the earlier Putney Rotary log plugin. The old table is left alone. */
+	/** One-off copy of entries from the earlier consent log plugin. The old table is left alone. */
 	private static function import_old() {
 		global $wpdb;
 		$old = $wpdb->prefix . 'prc_consent_log';

@@ -72,7 +72,7 @@
   function release() {
     queued.splice(0).forEach(function (q) { q.box.remove(); q.fn(); });
     loadGA();
-    // Older Donorbox markup on putneyrotary.org.uk relies on widget.js being present.
+    // Older Donorbox markup relies on widget.js being present.
     if (document.querySelector('iframe[data-prc-src*="donorbox"]')) {
       el('script', { src: 'https://donorbox.org/widget.js' }, document.body).setAttribute('paypalExpress', 'false');
     }
@@ -90,7 +90,7 @@
     if (url) el('a', { href: url, target: '_blank', rel: 'noopener', textContent: 'Or open ' + name + ' directly' }, el('p', {}, d));
     return d;
   }
-  // Same signature as the earlier Putney code: gate(element, service name, loader, fallback link).
+  // Same signature as the earlier inline code: gate(element, service name, loader, fallback link).
   function gate(node, name, fn, url) {
     if (get() === 'yes') return fn();
     var b = box(name, url);
